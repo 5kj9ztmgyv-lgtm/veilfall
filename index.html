@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover">
+  <meta name="theme-color" content="#08090a">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <title>VEILFALL • The Axiom</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<main id="app">
+  <canvas id="view" aria-label="First person view"></canvas>
+  <div id="shade"></div><div id="wound"></div>
+  <section id="hud" hidden>
+    <div id="vitals"><div id="health"></div><div id="armor"></div><small id="team"></small></div>
+    <div id="mission"><small id="deck"></small><strong id="objective"></strong>
+      <div id="boss" hidden><span></span><small></small></div>
+    </div>
+    <div id="score"></div>
+    <button id="pause" aria-label="Pause and read vox log">Ⅱ</button>
+    <div id="marker"></div><div id="reticle"><i></i><b></b></div>
+    <div id="notice" role="status"></div>
+    <button id="use" class="crimson" hidden></button>
+    <div id="move" class="pad" aria-label="Move"></div>
+    <div id="look" class="pad" aria-label="Aim">
+      <button id="fire" aria-label="Hold to fire"></button>
+    </div>
+    <div id="rack"><div id="readout"></div><nav id="weapons" aria-label="Weapons"></nav></div>
+  </section>
+  <section id="title">
+    <div id="embers"></div>
+    <div id="brand">
+      <svg id="crest" viewBox="0 0 270 80" aria-hidden="true">
+        <defs><linearGradient id="metal" x2="0" y2="1">
+          <stop stop-color="#997042"/><stop offset=".35" stop-color="#ffe7ac"/><stop offset=".7" stop-color="#c3975e"/><stop offset="1" stop-color="#69462e"/>
+        </linearGradient></defs>
+        <g fill="url(#metal)">
+          <path id="wing" d="M2 9 92 19 116 41 101 38 87 26 22 19ZM22 23 85 30 109 51 93 47 80 36 40 32ZM44 36 78 40 101 59 85 54 74 46 59 45ZM65 49 75 50 87 61Z"/>
+          <use href="#wing" transform="translate(270 0) scale(-1 1)"/>
+          <path d="M135 0 140 27 155 34 140 37 135 79 130 37 115 34 130 27Z"/>
+          <path d="M135 9 165 34 135 69 105 34ZM135 13 109 34 135 65 161 34Z" fill-rule="evenodd"/>
+        </g>
+        <circle cx="135" cy="35" r="24" stroke="#daae72" fill="none"/>
+        <path d="M135 25 139 33 135 43 131 33Z" fill="#ab2318"/>
+      </svg>
+      <h1>VEILFALL</h1>
+      <div class="sub">The Axiom</div>
+      <div class="actions">
+        <button id="begin" class="crimson">Begin descent</button>
+        <button id="manual" class="secondary">Field manual</button>
+      </div>
+    </div>
+    <div id="phones">Headphones recommended</div>
+  </section>
+  <section id="overlay" hidden><article id="panel"></article></section>
+  <button id="audio" aria-label="Toggle sound"></button>
+  <div id="error" role="alert" hidden></div>
+</main>
+<script src="./three.min.js"></script>
+<script src="config.js"></script>
+<script src="audio.js"></script>
+<script src="world.js"></script>
+<script src="entities.js"></script>
+<script src="weapons.js"></script>
+<script src="game.js"></script>
+</body>
+</html>
